@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  checklist-app:
+    build: .
+    container_name: node-checklist-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # In production, either create an .env file next to this docker-compose.yml
+      # or pass these variables directly. These defaults fall back if missing.
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-secretpassword123}
+      - JWT_SECRET=${JWT_SECRET:-your_super_secret_jwt_key_here}
+      - PORT=3000
+    volumes:
+      # Map the local host './data' directory to the container's '/app/data'
+      # This perfectly persists your database.json outside the container.
+      - ./data:/app/data
